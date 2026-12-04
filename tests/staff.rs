@@ -97,7 +97,7 @@ async fn owner_can_manage_staff_services_schedules_blocked_times_and_login(app: 
 
     app.post(format!("/app/staff/{}/schedules", staff.id))
         .acting_as(&owner)
-        .from(format!("/app/staff/{}/edit", staff.id))
+        .from(&format!("/app/staff/{}/edit", staff.id))
         .form([("day_of_week", "1"), ("start_time", "11:00"), ("end_time", "14:00")])
         .await
         .assert_redirect_back_with_errors(&["start_time"]);
