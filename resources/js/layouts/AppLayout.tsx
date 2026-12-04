@@ -8,12 +8,36 @@ interface AppLayoutProps {
     children: ReactNode;
 }
 
+interface NavItem {
+    href: string;
+    label: string;
+    ownerOnly?: boolean;
+}
+
+const NAV_ITEMS: NavItem[] = [
+    { href: '/app/dashboard', label: 'Dashboard' },
+    { href: '/app/services', label: 'Layanan', ownerOnly: true },
+    { href: '/app/staff', label: 'Staff', ownerOnly: true },
+    { href: '/app/settings/business', label: 'Pengaturan', ownerOnly: true },
+];
+
 export default function AppLayout({ title, children }: AppLayoutProps) {
     const page = usePage<SharedPageProps>();
     const { auth, status } = page.props;
     const toast = page.flash?.toast;
     const user = auth?.user;
     const business = auth?.business;
+    const isOwner = user?.role === 'owner';
+
+    const visibleNavItems = NAV_ITEMS.filter((item) => !item.ownerOnly || isOwner);
+
+    const isActiveRoute = (href: string) => {
+        if (href === '/app/dashboard') {
+            return page.url === href || page.url.startsWith(`${href}?`);
+        }
+
+        return page.url === href || page.url.startsWith(`${href}/`) || page.url.startsWith(`${href}?`);
+    };
 
     return (
         <div className="min-h-screen bg-[#fafbfc] text-slate-900">
@@ -30,13 +54,24 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
                         </Link>
 
                         {business && (
-                            <nav aria-label="Menu utama" className="hidden items-center gap-1 sm:flex">
-                                <Link
-                                    href="/app/dashboard"
-                                    className="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900"
-                                >
-                                    Dashboard
-                                </Link>
+                            <nav aria-label="Menu utama" className="hidden items-center gap-1 md:flex">
+                                {visibleNavItems.map((item) => {
+                                    const active = isActiveRoute(item.href);
+
+                                    return (
+                                        <Link
+                                            key={item.href}
+                                            href={item.href}
+                                            className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+                                                active
+                                                    ? 'bg-[#3525cd]/10 text-[#3525cd]'
+                                                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                                            }`}
+                                        >
+                                            {item.label}
+                                        </Link>
+                                    );
+                                })}
                             </nav>
                         )}
                     </div>
@@ -46,8 +81,7 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
                             <div className="hidden text-right sm:block">
                                 <p className="text-sm font-medium text-slate-900">{user.name}</p>
                                 <p className="text-xs text-slate-500">
-                                    {business ? business.name : 'Setup Bisnis'} ·{' '}
-                                    {user.role === 'owner' ? 'Pemilik' : 'Staf'}
+                                    {business ? business.name : 'Setup Bisnis'} · {isOwner ? 'Pemilik' : 'Staf'}
                                 </p>
                             </div>
                         )}
@@ -62,6 +96,31 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
                         </Link>
                     </div>
                 </div>
+
+                {business && (
+                    <nav
+                        aria-label="Menu utama mobile"
+                        className="flex items-center gap-1 overflow-x-auto border-t border-slate-100 px-4 py-2 md:hidden"
+                    >
+                        {visibleNavItems.map((item) => {
+                            const active = isActiveRoute(item.href);
+
+                            return (
+                                <Link
+                                    key={item.href}
+                                    href={item.href}
+                                    className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                                        active
+                                            ? 'bg-[#3525cd]/10 text-[#3525cd]'
+                                            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                                    }`}
+                                >
+                                    {item.label}
+                                </Link>
+                            );
+                        })}
+                    </nav>
+                )}
             </header>
 
             <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">

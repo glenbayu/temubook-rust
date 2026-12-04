@@ -1,4 +1,14 @@
 pub mod auth;
+pub mod business_settings;
 pub mod dashboard;
+pub mod home;
 pub mod onboarding;
+pub mod service_activations;
+pub mod services;
+pub mod staff;
+pub mod staff_activations;
+pub mod staff_blocked_times;
+pub mod staff_schedules;
+pub mod staff_services;
+pub mod staff_users;
 pub mod welcome;
