@@ -3,7 +3,6 @@ use app::models::{
     UserRole,
 };
 use app::seeders;
-use laravel::auth::Authorizable;
 use laravel::model::create;
 use laravel::testing::prelude::*;
 

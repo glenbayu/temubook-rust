@@ -51,10 +51,24 @@ jobs:
                   cache-on-failure: true
 
             - name: Lint
-              run: cargo clippy --all-targets -- -D warnings
+              run: |
+                  set -o pipefail
+                  cargo clippy --all-targets -- -D warnings 2>&1 | tee clippy.log
 
             - name: Test
-              run: cargo test
+              run: |
+                  set -o pipefail
+                  cargo test 2>&1 | tee test.log
+
+            - name: Upload Rust logs on failure
+              if: failure()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: rust-failure-logs
+                  path: |
+                      clippy.log
+                      test.log
+                  if-no-files-found: ignore
 
     frontend:
         name: Frontend
