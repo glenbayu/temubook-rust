@@ -2,7 +2,6 @@ use std::collections::HashSet;
 
 use laravel::db;
 use laravel::model::{create, update};
-use laravel::prelude::*;
 use laravel::time::{Timestamp, civil};
 use laravel::validation::invalid;
 
