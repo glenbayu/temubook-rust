@@ -37,7 +37,7 @@ export default function DashboardIndex({ business, metrics, upcomingBookings }: 
     return (
         <AppLayout title="Dashboard">
             <div className="space-y-6">
-                <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm sm:flex-row sm:items-center">
+                <div className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-6 sm:flex-row sm:items-center">
                     <div>
                         <h1 className="text-2xl font-bold tracking-tight text-slate-900">{business.name}</h1>
                         <p className="mt-1 text-sm text-slate-600">
@@ -60,25 +60,25 @@ export default function DashboardIndex({ business, metrics, upcomingBookings }: 
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                    <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+                    <div className="rounded-xl border border-slate-200 bg-white p-5">
                         <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Hari Ini</p>
                         <p className="mt-2 font-mono text-3xl font-bold text-slate-900">{metrics.todayBookings}</p>
                     </div>
-                    <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+                    <div className="rounded-xl border border-slate-200 bg-white p-5">
                         <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Minggu Ini</p>
                         <p className="mt-2 font-mono text-3xl font-bold text-slate-900">{metrics.weekBookings}</p>
                     </div>
-                    <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+                    <div className="rounded-xl border border-slate-200 bg-white p-5">
                         <p className="text-xs font-semibold uppercase tracking-wide text-amber-600">Menunggu</p>
                         <p className="mt-2 font-mono text-3xl font-bold text-amber-600">{metrics.pendingBookings}</p>
                     </div>
-                    <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+                    <div className="rounded-xl border border-slate-200 bg-white p-5">
                         <p className="text-xs font-semibold uppercase tracking-wide text-emerald-600">Selesai</p>
                         <p className="mt-2 font-mono text-3xl font-bold text-emerald-600">
                             {metrics.completedBookings}
                         </p>
                     </div>
-                    <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
+                    <div className="rounded-xl border border-slate-200 bg-white p-5">
                         <p className="text-xs font-semibold uppercase tracking-wide text-[#3525cd]">Estimasi Omset</p>
                         <p className="mt-2 font-mono text-xl font-bold text-[#3525cd]">
                             {formatRupiah(metrics.estimatedRevenue)}
@@ -86,7 +86,7 @@ export default function DashboardIndex({ business, metrics, upcomingBookings }: 
                     </div>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+                <div className="rounded-xl border border-slate-200 bg-white p-6">
                     <div className="flex items-center justify-between">
                         <h2 className="text-base font-bold text-slate-900">Janji Temu Mendatang</h2>
                         <Link href="/app/bookings" className="text-xs font-semibold text-[#3525cd] hover:underline">

@@ -7,13 +7,13 @@ export default function Register() {
         <AuthLayout
             title="Daftar"
             heading="Buat Akun Pemilik Bisnis"
-            subtitle="Siapkan halaman reservasi publik dan manajemen jadwal staf dalam beberapa menit."
+            subtitle="Siapkan halaman reservasi publik dan manajemen jadwal staf dalam hitungan menit."
         >
             <Form action="/auth/register" method="post" className="space-y-4">
                 {({ errors, processing }) => (
                     <>
                         <div>
-                            <label htmlFor="name" className="block text-sm font-medium text-slate-700">
+                            <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-slate-800">
                                 Nama Lengkap
                             </label>
                             <input
@@ -23,13 +23,13 @@ export default function Register() {
                                 autoComplete="name"
                                 required
                                 placeholder="Contoh: Raka Pratama"
-                                className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs transition outline-none focus:border-[#3525cd] focus:ring-2 focus:ring-[#3525cd]/15"
+                                className="block h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition outline-none focus:border-[#3525cd] focus:ring-2 focus:ring-[#3525cd]/15"
                             />
                             {errors.name && <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.name}</p>}
                         </div>
 
                         <div>
-                            <label htmlFor="email" className="block text-sm font-medium text-slate-700">
+                            <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-slate-800">
                                 Email
                             </label>
                             <input
@@ -39,13 +39,13 @@ export default function Register() {
                                 autoComplete="email"
                                 required
                                 placeholder="owner@tokoanda.id"
-                                className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs transition outline-none focus:border-[#3525cd] focus:ring-2 focus:ring-[#3525cd]/15"
+                                className="block h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition outline-none focus:border-[#3525cd] focus:ring-2 focus:ring-[#3525cd]/15"
                             />
                             {errors.email && <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.email}</p>}
                         </div>
 
                         <div>
-                            <label htmlFor="password" className="block text-sm font-medium text-slate-700">
+                            <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-slate-800">
                                 Kata Sandi
                             </label>
                             <input
@@ -55,7 +55,7 @@ export default function Register() {
                                 autoComplete="new-password"
                                 required
                                 placeholder="Minimal 8 karakter"
-                                className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs transition outline-none focus:border-[#3525cd] focus:ring-2 focus:ring-[#3525cd]/15"
+                                className="block h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition outline-none focus:border-[#3525cd] focus:ring-2 focus:ring-[#3525cd]/15"
                             />
                             {errors.password && (
                                 <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.password}</p>
@@ -63,7 +63,10 @@ export default function Register() {
                         </div>
 
                         <div>
-                            <label htmlFor="password_confirmation" className="block text-sm font-medium text-slate-700">
+                            <label
+                                htmlFor="password_confirmation"
+                                className="mb-1.5 block text-sm font-medium text-slate-800"
+                            >
                                 Konfirmasi Kata Sandi
                             </label>
                             <input
@@ -73,24 +76,24 @@ export default function Register() {
                                 autoComplete="new-password"
                                 required
                                 placeholder="Ulangi kata sandi"
-                                className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs transition outline-none focus:border-[#3525cd] focus:ring-2 focus:ring-[#3525cd]/15"
+                                className="block h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition outline-none focus:border-[#3525cd] focus:ring-2 focus:ring-[#3525cd]/15"
                             />
                         </div>
 
                         <button
                             type="submit"
                             disabled={processing}
-                            className="w-full cursor-pointer rounded-xl bg-[#3525cd] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="flex h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-[#3525cd] px-4 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
                         >
                             {processing ? 'Mendaftarkan...' : 'Daftar & Lanjut Setup Bisnis'}
                         </button>
 
-                        <p className="pt-2 text-center text-sm text-slate-600">
+                        <div className="border-t border-slate-200 pt-5 text-center text-sm text-slate-600">
                             Sudah punya akun?{' '}
                             <Link href="/auth/login" className="font-semibold text-[#3525cd] hover:underline">
                                 Masuk di sini
                             </Link>
-                        </p>
+                        </div>
                     </>
                 )}
             </Form>

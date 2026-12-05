@@ -65,7 +65,7 @@ export default function PublicBookingReview({ business, bookingIntent }: ReviewP
                     </p>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+                <div className="rounded-xl border border-slate-200 bg-white p-6">
                     <dl className="divide-y divide-slate-100 text-sm">
                         <div className="flex justify-between py-3">
                             <dt className="text-slate-500">Layanan</dt>
@@ -96,7 +96,7 @@ export default function PublicBookingReview({ business, bookingIntent }: ReviewP
                     </dl>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+                <div className="rounded-xl border border-slate-200 bg-white p-6">
                     <h2 className="text-base font-bold text-slate-900">Rincian Biaya &amp; DP</h2>
                     <dl className="mt-4 space-y-2.5 text-sm">
                         <div className="flex justify-between">

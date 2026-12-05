@@ -89,7 +89,7 @@ export default function BookingsIndex({ business, bookings, staffList, filters, 
 
                 <form
                     onSubmit={handleFilter}
-                    className="grid gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:grid-cols-6"
+                    className="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-6"
                 >
                     <input
                         type="text"
@@ -146,7 +146,7 @@ export default function BookingsIndex({ business, bookings, staffList, filters, 
                     </div>
                 </form>
 
-                <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
+                <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
                     {bookings.length === 0 ? (
                         <div className="p-8 text-center text-sm text-slate-500">
                             Belum ada data booking yang sesuai filter.

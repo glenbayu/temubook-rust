@@ -67,7 +67,7 @@ export default function PublicBookingConfirmation({
             <Head title={`Tiket Booking ${booking.booking_reference} - ${business.name}`} />
 
             <div className="mx-auto max-w-2xl space-y-6">
-                <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+                <div className="rounded-xl border border-slate-200 bg-white p-6">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
@@ -141,7 +141,7 @@ export default function PublicBookingConfirmation({
                 </div>
 
                 {/* Detail Jadwal */}
-                <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+                <div className="rounded-xl border border-slate-200 bg-white p-6">
                     <h2 className="text-base font-bold text-slate-900">Detail Jadwal</h2>
                     <dl className="mt-3 divide-y divide-slate-100 text-sm">
                         <div className="flex justify-between py-2.5">
@@ -176,7 +176,7 @@ export default function PublicBookingConfirmation({
                 </div>
 
                 {/* Transparansi Rincian Biaya & DP */}
-                <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+                <div className="rounded-xl border border-slate-200 bg-white p-6">
                     <div className="flex items-center justify-between gap-2">
                         <h2 className="text-base font-bold text-slate-900">Rincian Biaya &amp; Pembayaran</h2>
                         <span

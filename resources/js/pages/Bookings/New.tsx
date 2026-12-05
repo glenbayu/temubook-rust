@@ -43,10 +43,7 @@ export default function BookingsNew({ services, staffList, today }: NewBookingPr
                     </div>
                 </div>
 
-                <form
-                    onSubmit={handleSubmit}
-                    className="space-y-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs"
-                >
+                <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-slate-200 bg-white p-6">
                     <div className="grid gap-4 sm:grid-cols-2">
                         <div>
                             <label className="block text-xs font-semibold text-slate-700">Layanan</label>

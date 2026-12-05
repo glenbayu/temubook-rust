@@ -45,11 +45,11 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
         <div className="min-h-screen bg-[#fafbfc] text-slate-900">
             <Head title={`${title} · TemuBook`} />
 
-            <header className="border-b border-slate-200/80 bg-white">
-                <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+            <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
+                <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
                     <div className="flex items-center gap-6">
                         <Link href="/app/dashboard" className="flex items-center gap-2.5">
-                            <span className="flex size-8 items-center justify-center rounded-lg bg-[#3525cd] text-xs font-bold text-white">
+                            <span className="flex size-8 items-center justify-center rounded-lg bg-[#3525cd] font-mono text-xs font-bold text-white">
                                 TB
                             </span>
                             <span className="text-base font-bold tracking-tight text-slate-900">TemuBook</span>
@@ -66,7 +66,7 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
                                             href={item.href}
                                             className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
                                                 active
-                                                    ? 'bg-[#3525cd]/10 text-[#3525cd]'
+                                                    ? 'bg-[#eff4ff] text-[#3525cd]'
                                                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                                             }`}
                                         >

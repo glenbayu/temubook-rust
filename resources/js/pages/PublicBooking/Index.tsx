@@ -135,7 +135,7 @@ export default function PublicBookingIndex({ business, services, staffByService,
                     </div>
                 ) : (
                     <form onSubmit={handleSubmit} className="space-y-6">
-                        <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+                        <section className="rounded-xl border border-slate-200 bg-white p-6">
                             <h2 className="text-base font-bold text-slate-900">1. Pilih Layanan</h2>
                             <div className="mt-4 grid gap-3 sm:grid-cols-2">
                                 {services.map((service) => {
@@ -172,7 +172,7 @@ export default function PublicBookingIndex({ business, services, staffByService,
                             )}
                         </section>
 
-                        <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+                        <section className="rounded-xl border border-slate-200 bg-white p-6">
                             <h2 className="text-base font-bold text-slate-900">2. Pilih Staf &amp; Tanggal</h2>
                             <div className="mt-4 grid gap-4 sm:grid-cols-2">
                                 <div>
@@ -265,7 +265,7 @@ export default function PublicBookingIndex({ business, services, staffByService,
                             </div>
                         </section>
 
-                        <section className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+                        <section className="rounded-xl border border-slate-200 bg-white p-6">
                             <h2 className="text-base font-bold text-slate-900">3. Data Pemesan (Tanpa Login)</h2>
                             <div className="mt-4 grid gap-4 sm:grid-cols-2">
                                 <div>

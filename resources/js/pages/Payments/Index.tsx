@@ -142,7 +142,7 @@ export default function PaymentsIndex({
                 </div>
 
                 {activeTab === 'manual' && (
-                    <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+                    <div className="rounded-xl border border-slate-200 bg-white p-6">
                         <h2 className="text-base font-bold text-slate-900">Transfer Bank / E-Wallet Manual</h2>
                         <p className="mt-1 text-sm text-slate-600">
                             Mode paling praktis untuk UMKM tanpa perlu API key. Pelanggan melihat nomor rekening toko di
@@ -172,7 +172,7 @@ export default function PaymentsIndex({
                     <div className="space-y-6">
                         <form
                             onSubmit={handleQrisSubmit}
-                            className="space-y-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs"
+                            className="space-y-4 rounded-xl border border-slate-200 bg-white p-6"
                         >
                             <div>
                                 <h2 className="text-base font-bold text-slate-900">
@@ -213,7 +213,7 @@ export default function PaymentsIndex({
                             </div>
                         </form>
 
-                        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+                        <div className="rounded-xl border border-slate-200 bg-white p-6">
                             <h3 className="text-base font-bold text-slate-900">Transaksi Pembayaran QRIS Terbaru</h3>
                             {recentPayments.length === 0 ? (
                                 <p className="mt-3 text-sm text-slate-500">Belum ada transaksi pembayaran QRIS.</p>
@@ -259,7 +259,7 @@ export default function PaymentsIndex({
                     <div className="space-y-6">
                         <form
                             onSubmit={handleProviderSubmit}
-                            className="space-y-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs"
+                            className="space-y-4 rounded-xl border border-slate-200 bg-white p-6"
                         >
                             <h2 className="text-base font-bold text-slate-900">Konfigurasi Provider &amp; Acquirer</h2>
 
@@ -339,7 +339,7 @@ export default function PaymentsIndex({
                         </form>
 
                         <div className="grid gap-6 md:grid-cols-2">
-                            <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
+                            <div className="rounded-xl border border-slate-200 bg-white p-5">
                                 <h3 className="text-sm font-bold text-slate-900">Worker Heartbeats</h3>
                                 {heartbeats.length === 0 ? (
                                     <p className="mt-2 text-xs text-slate-500">Belum ada heartbeat worker.</p>
@@ -360,7 +360,7 @@ export default function PaymentsIndex({
                                 )}
                             </div>
 
-                            <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
+                            <div className="rounded-xl border border-slate-200 bg-white p-5">
                                 <h3 className="text-sm font-bold text-slate-900">Audit Log</h3>
                                 {auditLogs.length === 0 ? (
                                     <p className="mt-2 text-xs text-slate-500">Belum ada aktivitas audit.</p>

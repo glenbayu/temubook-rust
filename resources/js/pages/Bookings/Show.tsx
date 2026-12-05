@@ -94,7 +94,7 @@ export default function BookingsShow({ business, booking, customer, staff, remai
 
                 <div className="grid gap-6 lg:grid-cols-3">
                     <div className="space-y-6 lg:col-span-2">
-                        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+                        <div className="rounded-xl border border-slate-200 bg-white p-6">
                             <h2 className="text-base font-bold text-slate-900">Informasi Reservasi</h2>
                             <dl className="mt-4 divide-y divide-slate-100 text-sm">
                                 <div className="flex justify-between py-2.5">
@@ -140,7 +140,7 @@ export default function BookingsShow({ business, booking, customer, staff, remai
 
                         <form
                             onSubmit={handleStatusSubmit}
-                            className="space-y-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs"
+                            className="space-y-4 rounded-xl border border-slate-200 bg-white p-6"
                         >
                             <h2 className="text-base font-bold text-slate-900">Perbarui Status &amp; Catatan</h2>
                             <div className="grid gap-4 sm:grid-cols-2">
@@ -186,7 +186,7 @@ export default function BookingsShow({ business, booking, customer, staff, remai
 
                     {/* Template WhatsApp Cerdas Multi-Kondisi */}
                     <div className="space-y-4">
-                        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+                        <div className="rounded-xl border border-slate-200 bg-white p-6">
                             <h2 className="text-base font-bold text-slate-900">Template WhatsApp Cerdas</h2>
                             <p className="mt-1 text-xs text-slate-500">
                                 Pesan otomatis menyesuaikan status booking &amp; DP saat ini.
