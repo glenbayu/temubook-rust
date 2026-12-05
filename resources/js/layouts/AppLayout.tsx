@@ -16,8 +16,10 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
     { href: '/app/dashboard', label: 'Dashboard' },
+    { href: '/app/bookings', label: 'Booking' },
     { href: '/app/services', label: 'Layanan', ownerOnly: true },
     { href: '/app/staff', label: 'Staff', ownerOnly: true },
+    { href: '/app/payments', label: 'Pembayaran', ownerOnly: true },
     { href: '/app/settings/business', label: 'Pengaturan', ownerOnly: true },
 ];
 

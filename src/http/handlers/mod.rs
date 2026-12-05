@@ -1,8 +1,14 @@
 pub mod auth;
+pub mod booking_dp_statuses;
+pub mod booking_statuses;
+pub mod bookings;
 pub mod business_settings;
 pub mod dashboard;
 pub mod home;
 pub mod onboarding;
+pub mod payment_webhooks;
+pub mod payments;
+pub mod public_booking;
 pub mod service_activations;
 pub mod services;
 pub mod staff;

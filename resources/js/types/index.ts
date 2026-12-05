@@ -81,6 +81,53 @@ export interface BlockedTimeItem {
     reason: string | null;
 }
 
+export type BookingStatus = 'pending' | 'confirmed' | 'completed' | 'cancelled' | 'no_show';
+export type DpStatus = 'unpaid' | 'paid' | 'waived';
+export type BookingSource = 'public' | 'manual';
+
+export interface CustomerItem {
+    id: number;
+    business_id: number;
+    name: string;
+    phone: string;
+    email: string | null;
+    notes: string | null;
+}
+
+export interface BookingItem {
+    id: number;
+    business_id: number;
+    customer_id: number;
+    service_id: number;
+    staff_id: number;
+    booking_reference: string;
+    start_at: string;
+    end_at: string;
+    status: BookingStatus;
+    service_name_snapshot: string;
+    duration_minutes_snapshot: number;
+    price_snapshot: string;
+    dp_amount_required: string;
+    dp_status: DpStatus;
+    payment_id: string | null;
+    payment_reference: string | null;
+    payment_status: string | null;
+    payment_qris_payload: string | null;
+    paid_at: string | null;
+    customer_notes: string | null;
+    internal_notes: string | null;
+    source: BookingSource;
+    created_at: string;
+    updated_at: string;
+}
+
+export interface AvailableSlot {
+    start_at: string;
+    end_at: string;
+    formatted_time: string;
+    staff_ids: number[];
+}
+
 export interface SharedAuth {
     user: AuthUser | null;
     business: Business | null;
